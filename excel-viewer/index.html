@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none';">
+
+    <title>Excel Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Excel Viewer</h1>
+        <p>Excelファイルをブラウザ上で閲覧できます。</p>
+    </header>
+
+    <main>
+
+        <section class="upload-area">
+            <label for="fileInput" class="upload-button">
+                Excelファイルを選択
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                accept=".xlsx,.xls"
+            >
+
+            <p id="fileName">ファイルが選択されていません</p>
+            <p id="status"></p>
+        </section>
+
+        <section id="viewer" hidden>
+
+            <div class="sheet-area">
+                <label for="sheetSelect">シート：</label>
+                <select id="sheetSelect"></select>
+            </div>
+
+            <div class="table-container">
+                <table id="excelTable"></table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
