@@ -8,6 +8,8 @@
     manageListsBtn: $("#manageListsBtn"),
     addVideoBtn: $("#addVideoBtn"),
     emptyAddBtn: $("#emptyAddBtn"),
+    currentListTitle: $("#currentListTitle"),
+    videoCount: $("#videoCount"),
     videoGrid: $("#videoGrid"),
     emptyState: $("#emptyState"),
     videoDialog: $("#videoDialog"),
@@ -109,6 +111,8 @@
       option.selected = item.id === list.id;
       elements.listSelect.append(option);
     });
+    elements.currentListTitle.textContent = list.name;
+    elements.videoCount.textContent = `${list.videos.length}本の動画`;
     elements.videoGrid.innerHTML = "";
     elements.emptyState.hidden = list.videos.length > 0;
 
@@ -118,40 +122,31 @@
       card.draggable = true;
       card.dataset.videoId = video.id;
 
-      const thumbnailButton = document.createElement("button");
-      thumbnailButton.type = "button";
-      thumbnailButton.className = "thumbnail-trigger";
-      thumbnailButton.setAttribute("aria-label", "動画を再生");
+      const link = document.createElement("a");
+      link.className = "thumbnail-link";
+      link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", "YouTubeで動画を開く（新しいタブ）");
 
       const img = document.createElement("img");
       img.className = "thumbnail";
       img.src = `https://i.ytimg.com/vi/${encodeURIComponent(video.videoId)}/hqdefault.jpg`;
       img.alt = "YouTube動画のサムネイル";
       img.loading = "lazy";
-      img.onerror = () => {
-        if (!img.dataset.fallback) {
-          img.dataset.fallback = "1";
-          img.src = `https://i.ytimg.com/vi/${encodeURIComponent(video.videoId)}/mqdefault.jpg`;
-        }
-      };
-      thumbnailButton.append(img);
-      thumbnailButton.addEventListener("click", () => {
-        const frame = document.createElement("iframe");
-        frame.className = "youtube-player";
-        frame.src = `https://www.youtube.com/embed/${encodeURIComponent(video.videoId)}?autoplay=1&playsinline=1&rel=0`;
-        frame.title = "YouTube動画プレイヤー";
-        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        frame.allowFullscreen = true;
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
-        thumbnailButton.replaceWith(frame);
-      });
+      img.onerror = () => { img.src = `https://i.ytimg.com/vi/${encodeURIComponent(video.videoId)}/mqdefault.jpg`; };
+      const play = document.createElement("span");
+      play.className = "play-badge";
+      play.setAttribute("aria-hidden", "true");
+      play.textContent = "▶";
+      link.append(img, play);
 
       const bottom = document.createElement("div");
       bottom.className = "card-bottom";
 
       const note = document.createElement("textarea");
       note.className = "video-note";
-      note.rows = 1;
+      note.rows = 2;
       note.maxLength = 500;
       note.placeholder = "";
       note.value = video.note || "";
@@ -170,13 +165,12 @@
       const actions = document.createElement("div");
       actions.className = "card-actions";
 
-      const openLink = document.createElement("a");
-      openLink.className = "small-action video-origin-link";
-      openLink.textContent = "YouTube ↗";
-      openLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`;
-      openLink.target = "_blank";
-      openLink.rel = "noopener noreferrer";
-      openLink.title = "YouTubeで元の動画を開く";
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "small-action";
+      copy.textContent = "リンク";
+      copy.title = "動画URLをコピー";
+      copy.addEventListener("click", () => copyUrl(video.url));
 
       const remove = document.createElement("button");
       remove.type = "button";
@@ -190,9 +184,9 @@
       handle.textContent = "⠿";
       handle.title = "ドラッグして並べ替え";
       handle.setAttribute("aria-hidden", "true");
-      actions.append(openLink, remove, handle);
+      actions.append(copy, remove, handle);
       bottom.append(note, actions);
-      card.append(thumbnailButton, bottom);
+      card.append(link, bottom);
       attachDragEvents(card);
       elements.videoGrid.append(card);
     });
