@@ -16,9 +16,8 @@
   .cell { min-width:0; min-height:86px; display:flex; align-items:center; padding:10px clamp(5px,1.5vw,18px); border-bottom:1px dashed var(--line); }
   .cell.left { justify-content:flex-start; border-right:2px dashed var(--line); }
   .cell.right { justify-content:flex-end; }
-  .cell.empty { pointer-events:none; }
   .pair { display:flex; align-items:center; gap:clamp(5px,1vw,12px); width:min(100%,330px); }
-  .right .pair { flex-direction:row-reverse; }
+  .right .pair { flex-direction:row; }
   .counter-group { flex:1 1 0; min-width:0; display:flex; align-items:center; gap:4px; }
   .counter { flex:1 1 auto; min-width:0; min-height:58px; border:0; border-radius:9px; color:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:1px; font:inherit; box-shadow:0 1px 2px #0002; touch-action:manipulation; }
   .counter .name { font-size:.72rem; opacity:.96; }
@@ -49,10 +48,10 @@
   <div class="tools"><button id="reset" type="button">すべてリセット</button></div>
 </header>
 <main class="board" id="board" aria-label="左右交互に配置されたカウンター"></main>
-<p class="hint">各色の数字部分をタップしても +1 できます。横の「＋」「−」で増減します。カウントは0未満になりません。</p>
+<p class="hint">数字部分をタップしても +1 できます。横の「＋」「−」で増減します。カウントは0未満になりません。</p>
 <script>
 (() => {
-  const rowCount = 12;
+  const rowsPerSide = 15;
   const board = document.getElementById('board');
   const state = Object.create(null);
 
@@ -71,12 +70,14 @@
     const name = document.createElement('span');
     name.className = 'name';
     name.textContent = label;
+    name.setAttribute('aria-hidden', 'true');
 
     const value = document.createElement('span');
     value.className = 'value';
     value.textContent = '0';
     value.setAttribute('aria-live', 'polite');
-    counter.append(name, value);
+    if (label) counter.append(name);
+    counter.append(value);
 
     const stepper = document.createElement('div');
     stepper.className = 'stepper';
@@ -104,28 +105,25 @@
     return group;
   }
 
-  for (let i = 0; i < rowCount; i++) {
+  for (let i = 0; i < rowsPerSide; i++) {
     const rowNumber = i + 1;
-    const isLeft = i % 2 === 0; // 最上段は左、以降は左右交互
-
     const leftCell = document.createElement('div');
-    leftCell.className = 'cell left' + (isLeft ? '' : ' empty');
-
+    leftCell.className = 'cell left';
     const rightCell = document.createElement('div');
-    rightCell.className = 'cell right' + (isLeft ? ' empty' : '');
+    rightCell.className = 'cell right';
 
-    if (isLeft) {
-      const pair = document.createElement('div');
-      pair.className = 'pair';
-      pair.append(makeCounter(rowNumber, 'gray', 'グレー'), makeCounter(rowNumber, 'pink', 'ピンク'));
-      leftCell.append(pair);
-    } else {
-      const pair = document.createElement('div');
-      pair.className = 'pair';
-      pair.append(makeCounter(rowNumber, 'gray', 'グレー'), makeCounter(rowNumber, 'pink', 'ピンク'));
-      rightCell.append(pair);
-    }
+    const leftPair = document.createElement('div');
+    leftPair.className = 'pair';
+    leftPair.append(makeCounter(rowNumber, 'gray', ''), makeCounter(rowNumber, 'pink', ''));
+    leftCell.append(leftPair);
 
+    const rightPair = document.createElement('div');
+    rightPair.className = 'pair';
+    // 右側も左からグレー、ピンクの順にする
+    rightPair.append(makeCounter(rowNumber, 'gray', ''), makeCounter(rowNumber, 'pink', ''));
+    rightCell.append(rightPair);
+
+    // 画面上は左1段目、右1段目、左2段目、右2段目…の互い違い
     board.append(leftCell, rightCell);
   }
 
