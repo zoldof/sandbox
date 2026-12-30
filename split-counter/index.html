@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<title>交互カウンター</title>
+<style>
+  :root { color-scheme: light; --line:#aeb5bf; --ink:#20252d; --muted:#68717d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f7f8fa; color:var(--ink); font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid #d9dee5; background:#fff; }
+  h1 { margin:0; font-size:1.05rem; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; }
+  .tools button { min-height:38px; padding:6px 12px; border:1px solid #c8ced7; border-radius:8px; background:#fff; color:var(--ink); font:inherit; }
+  .board { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+  .side { min-width:0; padding:10px clamp(6px,1.5vw,18px) 24px; }
+  .side + .side { border-left:2px dashed var(--line); }
+  .side-label { position:sticky; top:0; z-index:1; margin:0 0 8px; padding:7px 4px; text-align:center; font-size:.85rem; color:var(--muted); background:#f7f8faeF; border-bottom:1px dashed #c5cbd3; }
+  .rows { display:flex; flex-direction:column; gap:0; }
+  .row { min-height:82px; display:flex; align-items:center; border-bottom:1px dashed var(--line); padding:9px 0; }
+  .left .row { justify-content:flex-start; }
+  .right .row { justify-content:flex-end; }
+  .counter-pair { display:flex; align-items:stretch; gap:7px; width:min(100%, 260px); }
+  .counter { flex:1 1 0; min-width:0; min-height:62px; border:0; border-radius:10px; color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; font:inherit; box-shadow:0 1px 2px #0002; touch-action:manipulation; }
+  .counter:active { transform:scale(.98); }
+  .counter .name { font-size:.78rem; opacity:.95; }
+  .counter .value { font-size:1.55rem; line-height:1.2; font-weight:750; font-variant-numeric:tabular-nums; }
+  .blue { background:#2868bd; }
+  .red { background:#c44747; }
+  .counter:focus-visible, button:focus-visible { outline:3px solid #f0a52b; outline-offset:2px; }
+  .row-index { color:#7b8490; font-size:.7rem; min-width:18px; text-align:center; }
+  .left .row-index { margin-left:5px; }
+  .right .row-index { margin-right:5px; }
+  .hint { padding:12px 16px 20px; color:var(--muted); font-size:.78rem; }
+  @media (max-width:520px) {
+    header { align-items:flex-start; }
+    h1 { font-size:.95rem; padding-top:7px; }
+    .side { padding-left:5px; padding-right:5px; }
+    .row { min-height:72px; }
+    .counter-pair { gap:4px; }
+    .counter { min-height:56px; border-radius:8px; }
+    .counter .name { font-size:.68rem; }
+    .counter .value { font-size:1.3rem; }
+    .row-index { min-width:13px; font-size:.62rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>交互カウンター</h1>
+  <div class="tools">
+    <button id="reset" type="button">すべてリセット</button>
+  </div>
+</header>
+<main class="board" aria-label="左右に分かれたカウンター">
+  <section class="side left" aria-label="左側">
+    <h2 class="side-label">左</h2>
+    <div class="rows" id="leftRows"></div>
+  </section>
+  <section class="side right" aria-label="右側">
+    <h2 class="side-label">右</h2>
+    <div class="rows" id="rightRows"></div>
+  </section>
+</main>
+<p class="hint">カウンターをタップすると +1。数字を長押しせずに減らしたい場合は、カウンターを右クリック（PC）ではなく、各カウンターの下にある「−」を使用してください。</p>
+<script>
+(() => {
+  const totalRows = 12;
+  const leftRoot = document.getElementById('leftRows');
+  const rightRoot = document.getElementById('rightRows');
+  const state = {};
+  function makeCounter(row, color, label) {
+    const key = `${row}-${color}`;
+    state[key] = 0;
+    const wrap = document.createElement('div');
+    wrap.style.flex = '1 1 0';
+    wrap.style.minWidth = '0';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `counter ${color}`;
+    button.setAttribute('aria-label', `${row}行目 ${label}カウンターを1増やす`);
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = label;
+    const value = document.createElement('span');
+    value.className = 'value';
+    value.textContent = '0';
+    value.setAttribute('aria-live', 'polite');
+    button.append(name, value);
+    button.addEventListener('click', () => {
+      state[key]++;
+      value.textContent = state[key];
+    });
+    const minus = document.createElement('button');
+    minus.type = 'button';
+    minus.textContent = '−';
+    minus.setAttribute('aria-label', `${row}行目 ${label}カウンターを1減らす`);
+    minus.style.cssText = 'width:100%;min-height:30px;margin-top:4px;border:1px solid #c8ced7;border-radius:7px;background:#fff;color:#303741;font-size:1rem;';
+    minus.addEventListener('click', () => {
+      state[key] = Math.max(0, state[key] - 1);
+      value.textContent = state[key];
+    });
+    wrap.append(button, minus);
+    return wrap;
+  }
+  // 左側から開始し、左右交互に1行ずつ並べる。
+  for (let i = 0; i < totalRows; i++) {
+    const rowNo = i + 1;
+    const side = i % 2 === 0 ? 'left' : 'right';
+    const row = document.createElement('div');
+    row.className = 'row';
+    const pair = document.createElement('div');
+    pair.className = 'counter-pair';
+    pair.append(makeCounter(rowNo, 'blue', '青'), makeCounter(rowNo, 'red', '赤'));
+    const index = document.createElement('span');
+    index.className = 'row-index';
+    index.textContent = rowNo;
+    if (side === 'left') {
+      row.append(pair, index);
+      leftRoot.append(row);
+    } else {
+      row.append(index, pair);
+      rightRoot.append(row);
+    }
+  }
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!window.confirm('すべてのカウントを0に戻しますか？')) return;
+    Object.keys(state).forEach(key => state[key] = 0);
+    document.querySelectorAll('.counter .value').forEach(el => el.textContent = '0');
+  });
+})();
+</script>
+</body>
+</html>
