@@ -50,25 +50,7 @@ button { cursor: pointer; }
 .thumbnail-trigger { display: block; position: relative; width: 100%; padding: 0; border: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #202b40; cursor: pointer; }
 .thumbnail { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
 .video-card:hover .thumbnail { transform: scale(1.025); }
-.youtube-player {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 0;
-  background: #000;
-}
-
-/* Keep the iframe viewport equal to the screen when YouTube enters fullscreen. */
-.youtube-player:fullscreen,
-.youtube-player:-webkit-full-screen {
-  width: 100vw !important;
-  height: 100vh !important;
-  max-width: none !important;
-  max-height: none !important;
-  aspect-ratio: auto !important;
-  border: 0;
-  border-radius: 0;
-}
+.youtube-player { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
 .card-bottom { display: flex; align-items: center; gap: 8px; padding: 7px 10px; }
 .video-note {
   display: block; flex: 1; min-width: 0; width: 100%; min-height: 28px; max-height: 120px;
