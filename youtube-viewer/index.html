@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>動画ライブラリ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="動画ライブラリ ホーム">
+      <span class="brand-mark">▶</span>
+      <span>動画ライブラリ</span>
+    </a>
+    <div class="toolbar">
+      <label class="sr-only" for="listSelect">表示するリスト</label>
+      <select id="listSelect" class="list-select" aria-label="動画リスト"></select>
+      <button id="manageListsBtn" class="button button-quiet" type="button">リスト管理</button>
+      <button id="addVideoBtn" class="button button-primary" type="button">＋ 動画を追加</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">YOUR COLLECTION</p>
+        <h1 id="currentListTitle">動画ライブラリ</h1>
+        <p id="videoCount" class="subheading">0本の動画</p>
+      </div>
+      <div class="hint">カードをドラッグして並べ替えできます</div>
+    </section>
+
+    <section id="videoGrid" class="video-grid" aria-live="polite"></section>
+    <section id="emptyState" class="empty-state" hidden>
+      <div class="empty-icon">▤</div>
+      <h2>このリストには動画がありません</h2>
+      <p>「動画を追加」からYouTubeのURLを登録してください。</p>
+      <button id="emptyAddBtn" class="button button-primary" type="button">＋ 最初の動画を追加</button>
+    </section>
+  </main>
+
+  <dialog id="videoDialog" class="dialog">
+    <form id="videoForm" method="dialog">
+      <div class="dialog-header">
+        <div><p class="eyebrow">ADD VIDEO</p><h2>動画を追加</h2></div>
+        <button class="icon-button" type="button" data-close="videoDialog" aria-label="閉じる">×</button>
+      </div>
+      <label class="field-label" for="videoUrl">YouTube動画URL</label>
+      <input id="videoUrl" class="text-input" type="url" placeholder="https://www.youtube.com/watch?v=..." required autocomplete="url">
+      <p id="videoError" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close="videoDialog">キャンセル</button>
+        <button class="button button-primary" type="submit">追加する</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="listsDialog" class="dialog">
+    <div class="dialog-header">
+      <div><p class="eyebrow">COLLECTIONS</p><h2>リスト管理</h2></div>
+      <button class="icon-button" type="button" data-close="listsDialog" aria-label="閉じる">×</button>
+    </div>
+    <form id="newListForm" class="new-list-form">
+      <label class="sr-only" for="newListName">新しいリスト名</label>
+      <input id="newListName" class="text-input" type="text" maxlength="40" placeholder="新しいリスト名" required>
+      <button class="button button-primary" type="submit">作成</button>
+    </form>
+    <div id="listManager" class="list-manager"></div>
+  </dialog>
+
+  <dialog id="confirmDialog" class="dialog dialog-small">
+    <div class="dialog-header">
+      <div><p class="eyebrow">CONFIRM</p><h2>リストを削除</h2></div>
+      <button class="icon-button" type="button" data-close="confirmDialog" aria-label="閉じる">×</button>
+    </div>
+    <p id="confirmText" class="confirm-text"></p>
+    <div class="dialog-actions">
+      <button class="button button-quiet" type="button" data-close="confirmDialog">キャンセル</button>
+      <button id="confirmDeleteBtn" class="button button-danger" type="button">削除する</button>
+    </div>
+  </dialog>
+
+  <footer class="footer">データはこのブラウザ内に保存されます。</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
