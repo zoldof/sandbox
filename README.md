@@ -3,3 +3,4 @@
 
 # コード精査なし
 - excel-viewer
+- alternating-counter
