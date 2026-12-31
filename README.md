@@ -11,5 +11,5 @@
 - youtube-viewer
 
 # 注意点
-- localStorageはディレクトリ単位ではなくオリジン単位で共有される。同じオリジン上の別ページ（recall、youtube-viewerなど）からも同じデータにアクセスできる。ブラウザでサイトデータを削除すると、そのオリジンのlocalStorageがまとめて削除される
+- localStorageはディレクトリ単位ではなくオリジン単位で共有される。同じオリジン上の別ページ（recall、youtube-viewer）からも同じデータにアクセスできる。ブラウザでサイトデータを削除すると、そのオリジンのlocalStorageがまとめて削除される
 - ブラウザ倍率200%推奨
