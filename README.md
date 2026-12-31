@@ -7,6 +7,7 @@
 
 # localstlageの使用状況
 - memo-pwa
+- recall
 - youtube-viewer
 
 # 注意点
