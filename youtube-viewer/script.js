@@ -160,7 +160,7 @@ elements.videoGrid.innerHTML = "";
 
       const openLink = document.createElement("a");
       openLink.className = "small-action video-origin-link";
-      openLink.textContent = "YouTube ↗";
+      openLink.textContent = "↗";
       openLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`;
       openLink.target = "_blank";
       openLink.rel = "noopener noreferrer";
@@ -278,7 +278,7 @@ elements.videoGrid.innerHTML = "";
       const del = document.createElement("button");
       del.type = "button";
       del.className = "small-action delete";
-      del.textContent = "削除";
+      del.textContent = "✕";
       del.disabled = state.lists.length === 1;
       del.title = del.disabled ? "最後の1件は削除できません" : "リストを削除";
       del.addEventListener("click", () => askDeleteList(list.id));
