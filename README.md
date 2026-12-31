@@ -4,3 +4,7 @@
 # コード精査なし
 - excel-viewer
 - alternating-counter
+
+# 注意点
+- memo-pwa
+  - 同一オリジンのため他のディレクトリの強制リロードやサイトの削除で表示用のキャッシュ消失する
