@@ -57,8 +57,8 @@
   const board = document.getElementById('board');
   const state = Object.create(null);
 
-  function makeCounter(rowNumber, color, label) {
-    const key = `${rowNumber}-${color}`;
+  function makeCounter(rowNumber, color, label, side) {
+    const key = `${side}-${rowNumber}-${color}`;
     state[key] = 0;
 
     const group = document.createElement('div');
@@ -124,8 +124,8 @@
     const pair = document.createElement('div');
     pair.className = 'pair';
     // 左右どちらもグレー、ピンクの順
-    pair.append(makeCounter(rowNumber, 'gray', ''), makeCounter(rowNumber, 'pink', ''));
-
+    pair.append(makeCounter(rowNumber, 'gray', '', side),makeCounter(rowNumber, 'pink', '', side));
+    
     if (side === 'left') {
       leftCell.append(pair);
     } else {
