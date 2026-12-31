@@ -5,5 +5,9 @@
 - excel-viewer
 - alternating-counter
 
+# localstlageの使用状況
+- memo-pwa
+- youtube-viewer
+
 # 注意点
-- ブラウザの［サイトの削除］を使用する場合はキャッシュ使用状況を把握してからとする
+- ブラウザの［サイトの削除］を使用するとキャッシュ全消去になる
