@@ -115,7 +115,7 @@ elements.videoGrid.innerHTML = "";
     list.videos.forEach(video => {
       const card = document.createElement("article");
       card.className = "video-card";
-      card.draggable = true;
+      card.draggable = false;
       card.dataset.videoId = video.id;
 
       const thumbnail = document.createElement("div");
@@ -139,20 +139,16 @@ elements.videoGrid.innerHTML = "";
 
       const note = document.createElement("textarea");
       note.className = "video-note";
-      note.rows = 1;
-      note.maxLength = 500;
+      note.rows = 3;
+      note.maxLength = 160;
       note.placeholder = "";
       note.value = video.note || "";
       note.setAttribute("aria-label", "動画のメモ");
       note.addEventListener("input", () => {
         video.note = note.value;
         saveState();
-        note.style.height = "auto";
-        note.style.height = `${note.scrollHeight}px`;
       });
       requestAnimationFrame(() => {
-        note.style.height = "auto";
-        note.style.height = `${note.scrollHeight}px`;
       });
 
       const actions = document.createElement("div");
@@ -169,49 +165,60 @@ elements.videoGrid.innerHTML = "";
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "small-action delete";
-      remove.textContent = "削除";
+      remove.textContent = "×";
       remove.title = "この動画を削除";
       remove.addEventListener("click", () => removeVideo(video.id));
 
-      const handle = document.createElement("span");
-      handle.className = "small-action drag-handle";
-      handle.textContent = "⠿";
-      handle.title = "ドラッグして並べ替え";
-      handle.setAttribute("aria-hidden", "true");
-      actions.append(openLink, remove, handle);
-      bottom.append(note, actions);
+      actions.append(handle, remove);
+      bottom.append(note, openLink);
+      thumbnail.append(actions);
       card.append(thumbnail, bottom);
-      attachDragEvents(card);
+      attachDragEvents(card, handle);
       elements.videoGrid.append(card);
     });
   }
 
-  function attachDragEvents(card) {
-    card.addEventListener("dragstart", event => {
-      event.dataTransfer.setData("text/plain", card.dataset.videoId);
-      event.dataTransfer.effectAllowed = "move";
-      requestAnimationFrame(() => card.classList.add("dragging"));
+  function attachDragEvents(card, handle) {
+    let startX = 0, startY = 0, dragging = false, targetCard = null;
+
+    handle.addEventListener("pointerdown", event => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      startX = event.clientX;
+      startY = event.clientY;
+      dragging = false;
+      targetCard = null;
+      handle.setPointerCapture(event.pointerId);
     });
-    card.addEventListener("dragend", () => {
+
+    handle.addEventListener("pointermove", event => {
+      if (!handle.hasPointerCapture(event.pointerId)) return;
+      if (Math.hypot(event.clientX - startX, event.clientY - startY) > 7) {
+        dragging = true;
+        card.classList.add("dragging");
+        const under = document.elementFromPoint(event.clientX, event.clientY);
+        const candidate = under?.closest(".video-card");
+        document.querySelectorAll(".video-card.drag-over").forEach(el => el.classList.remove("drag-over"));
+        if (candidate && candidate !== card) {
+          targetCard = candidate;
+          candidate.classList.add("drag-over");
+        } else {
+          targetCard = null;
+        }
+      }
+    });
+
+    const finish = event => {
+      if (!handle.hasPointerCapture(event.pointerId)) return;
+      handle.releasePointerCapture(event.pointerId);
       card.classList.remove("dragging");
       document.querySelectorAll(".video-card.drag-over").forEach(el => el.classList.remove("drag-over"));
-    });
-    card.addEventListener("dragover", event => {
-      event.preventDefault();
-      event.dataTransfer.dropEffect = "move";
-      card.classList.add("drag-over");
-    });
-    card.addEventListener("dragleave", event => {
-      if (!card.contains(event.relatedTarget)) card.classList.remove("drag-over");
-    });
-    card.addEventListener("drop", event => {
-      event.preventDefault();
-      card.classList.remove("drag-over");
-      const fromId = event.dataTransfer.getData("text/plain");
-      const toId = card.dataset.videoId;
-      if (!fromId || fromId === toId) return;
-      reorderVideos(fromId, toId);
-    });
+      if (dragging && targetCard) reorderVideos(card.dataset.videoId, targetCard.dataset.videoId);
+      dragging = false;
+      targetCard = null;
+    };
+    handle.addEventListener("pointerup", finish);
+    handle.addEventListener("pointercancel", finish);
   }
 
   function reorderVideos(fromId, toId) {
