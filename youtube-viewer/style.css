@@ -15,7 +15,7 @@
 }
 * { box-sizing: border-box; }
 body {
-  zoom: 0.5;
+  zoom: 0.75;
   margin: 0; min-height: 100vh; color: var(--text);
   background: radial-gradient(ellipse at 15% -10%, #1c2b50 0, transparent 42%), var(--bg);
 }
