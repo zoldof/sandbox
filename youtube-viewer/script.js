@@ -266,6 +266,8 @@ elements.videoGrid.innerHTML = "";
     state.lists.forEach(list => {
       const row = document.createElement("div");
       row.className = "list-row";
+      row.draggable = true;
+      row.dataset.listId = list.id;
       const name = document.createElement("span");
       name.className = "list-row-name";
       name.textContent = list.name;
@@ -285,6 +287,47 @@ elements.videoGrid.innerHTML = "";
       del.title = del.disabled ? "最後の1件は削除できません" : "リストを削除";
       del.addEventListener("click", () => askDeleteList(list.id));
       row.append(name, count, rename, del);
+      row.addEventListener("dragstart", event => {
+        event.dataTransfer.setData("text/plain", list.id);
+        event.dataTransfer.effectAllowed = "move";
+        row.classList.add("dragging");
+      });
+      
+      row.addEventListener("dragend", () => {
+        row.classList.remove("dragging");
+        elements.listManager
+          .querySelectorAll(".list-row.drag-over")
+          .forEach(el => el.classList.remove("drag-over"));
+      });
+      
+      row.addEventListener("dragover", event => {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+        row.classList.add("drag-over");
+      });
+      
+      row.addEventListener("dragleave", event => {
+        if (!row.contains(event.relatedTarget)) row.classList.remove("drag-over");
+      });
+      
+      row.addEventListener("drop", event => {
+        event.preventDefault();
+        row.classList.remove("drag-over");
+      
+        const fromId = event.dataTransfer.getData("text/plain");
+        if (!fromId || fromId === list.id) return;
+      
+        const from = state.lists.findIndex(item => item.id === fromId);
+        const to = state.lists.findIndex(item => item.id === list.id);
+        if (from < 0 || to < 0) return;
+      
+        const [moved] = state.lists.splice(from, 1);
+        state.lists.splice(to, 0, moved);
+      
+        saveState();
+        render();
+        renderListManager();
+      });
       elements.listManager.append(row);
     });
   }
