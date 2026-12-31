@@ -86,7 +86,10 @@ button { cursor: pointer; }
 .new-list-form { display: flex; gap: 8px; margin-bottom: 18px; }
 .new-list-form .text-input { flex: 1; }
 .list-manager { display: grid; gap: 8px; max-height: 330px; overflow: auto; }
-.list-row { display: flex; align-items: center; gap: 8px; padding: 10px; background: #111a2d; border: 1px solid var(--line); border-radius: 10px; }
+.list-row { display: flex; align-items: center; gap: 8px; padding: 10px; background: #111a2d; border: 1px solid var(--line); border-radius: 10px; cursor: grab; transition: opacity .18s, border-color .18s, background .18s; }
+.list-row:active { cursor: grabbing; }
+.list-row.dragging { opacity: .45; }
+.list-row.drag-over { border-color: var(--accent); background: #1b2740; }
 .list-row-name { flex: 1; min-width: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .list-row-count { color: #8492ac; font-size: 11px; }
 .list-row .small-action { opacity: .8; }
