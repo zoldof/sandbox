@@ -144,7 +144,9 @@ elements.videoGrid.innerHTML = "";
       note.placeholder = "";
       note.value = video.note || "";
       note.setAttribute("aria-label", "動画のメモ");
+      note.maxLength = 6;
       note.addEventListener("input", () => {
+        note.value = note.value.replace(/[\r\n]/g, "").slice(0, 6);
         video.note = note.value;
         saveState();
         note.style.height = "auto";
