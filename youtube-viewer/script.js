@@ -148,15 +148,19 @@ elements.videoGrid.innerHTML = "";
         video.note = note.value;
         saveState();
       });
-      requestAnimationFrame(() => {
-      });
-
       const actions = document.createElement("div");
       actions.className = "card-actions";
 
+      const handle = document.createElement("button");
+      handle.type = "button";
+      handle.className = "small-action drag-handle";
+      handle.textContent = "⠿";
+      handle.title = "ドラッグして並べ替え";
+      handle.setAttribute("aria-label", "動画を移動");
+
       const openLink = document.createElement("a");
       openLink.className = "small-action video-origin-link";
-      openLink.textContent = "YouTube ↗";
+      openLink.textContent = "↗";
       openLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`;
       openLink.target = "_blank";
       openLink.rel = "noopener noreferrer";
