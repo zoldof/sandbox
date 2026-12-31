@@ -180,7 +180,7 @@ elements.videoGrid.innerHTML = "";
       handle.textContent = "⠿";
       handle.title = "ドラッグして並べ替え";
       handle.setAttribute("aria-hidden", "true");
-      actions.append(openLink, remove, handle);
+      actions.append(openLink, handle, remove);
       bottom.append(note, actions);
       card.append(thumbnail, bottom);
       attachDragEvents(card);
