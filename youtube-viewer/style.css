@@ -103,7 +103,7 @@ button { cursor: pointer; }
   .video-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .main { padding-top: 30px; }
 }
-@media (max-width: 699px) {
+@media (max-width: 499px) {
   .topbar { padding: 13px 16px; }
   .toolbar { display: grid; grid-template-columns: 1fr 1fr; }
   .list-select { grid-column: 1 / -1; width: 100%; }
@@ -117,7 +117,7 @@ button { cursor: pointer; }
 
 
 /* Compact card controls for the two-column mobile grid. */
-@media (max-width: 699px) {
+@media (max-width: 499px) {
   .card-bottom { gap: 2px; padding: 4px 5px; }
   .video-note { font-size: 11px; min-height: 26px; padding-inline: 1px; }
   .card-actions { gap: 1px; }
