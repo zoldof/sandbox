@@ -10,11 +10,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="動画ライブラリ ホーム">
-      <span class="brand-mark">▶</span>
-      <span>動画ライブラリ</span>
-    </a>
-    <div class="toolbar">
+<div class="toolbar">
       <label class="sr-only" for="listSelect">表示するリスト</label>
       <select id="listSelect" class="list-select" aria-label="動画リスト"></select>
       <button id="manageListsBtn" class="button button-quiet" type="button">リスト管理</button>
@@ -23,16 +19,7 @@
   </header>
 
   <main class="main">
-    <section class="page-heading">
-      <div>
-        <p class="eyebrow">YOUR COLLECTION</p>
-        <h1 id="currentListTitle">動画ライブラリ</h1>
-        <p id="videoCount" class="subheading">0本の動画</p>
-      </div>
-      <div class="hint">カードをドラッグして並べ替えできます</div>
-    </section>
-
-    <section id="videoGrid" class="video-grid" aria-live="polite"></section>
+<section id="videoGrid" class="video-grid" aria-live="polite"></section>
     <section id="emptyState" class="empty-state" hidden>
       <div class="empty-icon">▤</div>
       <h2>このリストには動画がありません</h2>
@@ -81,8 +68,6 @@
       <button id="confirmDeleteBtn" class="button button-danger" type="button">削除する</button>
     </div>
   </dialog>
-
-  <footer class="footer">データはこのブラウザ内に保存されます。</footer>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
