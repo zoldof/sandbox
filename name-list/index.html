@@ -43,38 +43,42 @@
     }
     .person {
       position: relative;
+      box-sizing: border-box;
+      height: 76px;
       overflow: hidden;
+      padding: 0;
+      margin: 8px 0;
       background: white;
       border: 1px solid #ddd;
       border-radius: 10px;
-      margin: 8px 0;
       touch-action: pan-y;
     }
     
     .person-content {
-      position: relative;
+      position: absolute;
+      inset: 0;
       z-index: 1;
       display: flex;
       align-items: center;
-      min-height: 58px;
-      padding: 12px 16px;
+      padding: 0 16px;
       background: white;
       transition: transform 0.2s ease;
     }
     
     .person.open .person-content {
       transform: translateX(-64px);
-    }
-    
+    }   
     .reading {
       color: #666;
       font-size: .9rem;
     }
-    
     .delete {
       position: absolute;
-      inset: 0 0 0 auto;
+      top: 0;
+      right: 0;
+      bottom: 0;
       width: 64px;
+      padding: 0;
       border: 0;
       border-radius: 0;
       background: #d92d20;
@@ -231,8 +235,7 @@
               card.classList.toggle("open", dx < 0);
             }
           });
-        
-          list.append(card);
+          section.append(card);
         }
         list.append(section);
       }
