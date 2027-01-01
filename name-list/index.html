@@ -40,14 +40,46 @@
       border-radius: 6px;
     }
     .person {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin: 8px 0;
+      touch-action: pan-y;
+    }
+    
+    .person-content {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 8px 0;
+      min-height: 58px;
+      padding: 12px 16px;
+      background: white;
+      transition: transform 0.2s ease;
     }
-    .reading { color: #666; font-size: .9rem; }
-    .delete { background: white; color: #a11; }
+    
+    .person.open .person-content {
+      transform: translateX(-64px);
+    }
+    
+    .reading {
+      color: #666;
+      font-size: .9rem;
+    }
+    
+    .delete {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 64px;
+      border: 0;
+      border-radius: 0;
+      background: #d92d20;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
     .empty { color: #666; }
   </style>
 </head>
@@ -153,29 +185,53 @@
         for (const person of members) {
           const card = document.createElement("div");
           card.className = "person";
-
-          const info = document.createElement("div");
-          const name = document.createElement("strong");
-          name.textContent = person.name;
-          const reading = document.createElement("div");
-          reading.className = "reading";
-          reading.textContent = `${person.reading}`;
-          info.append(name, reading);
-
+        
           const button = document.createElement("button");
           button.className = "delete";
           button.type = "button";
-          button.textContent = "削除";
+          button.textContent = "ー";
+          button.setAttribute("aria-label", `${person.name}を削除`);
           button.addEventListener("click", () => {
             people = people.filter(item => item.id !== person.id);
             savePeople();
             render();
           });
-
-          card.append(info, button);
-          section.append(card);
+        
+          const content = document.createElement("div");
+          content.className = "person-content";
+        
+          const info = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = person.name;
+        
+          const reading = document.createElement("div");
+          reading.className = "reading";
+          reading.textContent = person.reading;
+        
+          info.append(name, reading);
+          content.append(info);
+          card.append(button, content);
+        
+          let startX = 0;
+          let startY = 0;
+        
+          card.addEventListener("pointerdown", event => {
+            startX = event.clientX;
+            startY = event.clientY;
+          });
+        
+          card.addEventListener("pointerup", event => {
+            const dx = event.clientX - startX;
+            const dy = event.clientY - startY;
+        
+            // 横向きに十分スワイプしたときだけ開閉
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+              card.classList.toggle("open", dx < 0);
+            }
+          });
+        
+          list.append(card);
         }
-
         list.append(section);
       }
     }
