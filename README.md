@@ -1,13 +1,16 @@
 # 予定
 - コード量が増えて用途拡大すれば、Jekyllビルドに変更する
 
-# コード精査なし
-- alternating-counter
-- dochira
-- excel-viewer
-- mylibrary
-- name-list
-- youtube-viewer
+# 分類表
+|対象|コード精査|localstlage|IndexedDB|
+|recall|○|○||
+|01-shared/*||||
+|alternating-counter||||
+|dochira||||
+|excel-viewer||||
+|mylibrary|||○|
+|name-list||○||
+|youtube-viewer||○||
 
 # localstlageの使用状況
 - recall
