@@ -25,8 +25,8 @@ export function mountBackup({
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
+      width: 36px;
+      height: 36px;
       padding: 0;
       font: inherit;
       font-size: 1.4rem;
