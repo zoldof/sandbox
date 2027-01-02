@@ -280,12 +280,12 @@
       const note = document.createElement("textarea");
       note.className = "video-note";
       note.rows = 1;
-      note.maxLength = 8;
+      note.maxLength = 4;
       note.placeholder = "";
       note.value = book.cardMemo || "";
       note.setAttribute("aria-label", "カード下のメモ");
       note.addEventListener("input", () => {
-        note.value = note.value.replace(/[\r\n]/g, "").slice(0, 8);
+        note.value = note.value.replace(/[\r\n]/g, "").slice(0, 4);
         book.cardMemo = note.value;
         scheduleBookSave(book);
         note.style.height = "auto";
