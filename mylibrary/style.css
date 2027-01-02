@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --bg: #17120f;
-  --panel: #261d18;
-  --panel-2: #34271f;
-  --line: rgba(220, 190, 160, .16);
-  --text: #f4eee8;
-  --muted: #b8a797;
-  --accent: #c99a6b;
-  --accent-strong: #a87549;
+  --bg: #151311;
+  --panel: #211e1a;
+  --panel-2: #2c2822;
+  --line: rgba(205, 190, 165, .14);
+  --text: #eeeae3;
+  --muted: #aaa397;
+  --accent: #b9a078;
+  --accent-strong: #8f7953;
   --danger: #d96b60;
   font-family: Inter, "Noto Sans JP", system-ui, sans-serif;
 }
@@ -22,7 +22,7 @@ body {
   min-height: 100vh;
   color: var(--text);
   background:
-    radial-gradient(ellipse at 15% -10%, #493323 0, transparent 42%),
+    radial-gradient(ellipse at 15% -10%, #30271e 0, transparent 42%),
     var(--bg);
 }
 
@@ -44,7 +44,7 @@ button {
   justify-content: flex-end;
   gap: 20px;
   border-bottom: 1px solid var(--line);
-  background: rgba(23, 18, 15, .88);
+  background: rgba(21, 19, 17, .88);
   backdrop-filter: blur(16px);
   position: sticky;
   top: 0;
@@ -106,13 +106,13 @@ button {
 }
 
 .button-quiet {
-  color: #e0d1c1;
-  background: #30241c;
+  color: #d8d2c7;
+  background: #29251f;
   border-color: var(--line);
 }
 
 .button-quiet:hover {
-  background: #403025;
+  background: #383229;
 }
 
 .button-danger {
@@ -128,7 +128,7 @@ button {
 
 .eyebrow {
   margin: 0 0 7px;
-  color: #c09a77;
+  color: #b6a27d;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .17em;
@@ -171,7 +171,7 @@ button {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #33271f;
+  background: #2b2721;
 }
 
 .thumbnail {
@@ -300,8 +300,8 @@ button {
   width: min(480px, calc(100% - 30px));
   padding: 24px;
   color: var(--text);
-  background: #2a2019;
-  border: 1px solid #5a4535;
+  background: #24211c;
+  border: 1px solid #494239;
   border-radius: 18px;
   box-shadow: 0 25px 90px #0009;
 }
@@ -578,7 +578,7 @@ button {
   color: inherit;
   cursor: pointer;
   aspect-ratio: 3 / 4;
-  background: #33271f;
+  background: #2b2721;
 }
 
 .cover-button:focus-visible {
