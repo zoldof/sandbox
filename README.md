@@ -4,13 +4,13 @@
 # 分類表
 |対象|コード精査|localstlage|IndexedDB|
 |----|----|----|----|
-|recall|○|○||
 |01-shared/*||||
 |alternating-counter||||
 |dochira||||
 |excel-viewer||||
 |mylibrary|||○|
 |name-list||○||
+|recall|○|○||
 |youtube-viewer||○||
 
 # localstlageの使用状況
