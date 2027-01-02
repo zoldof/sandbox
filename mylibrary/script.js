@@ -464,7 +464,10 @@
     detailObjectUrl = objectUrl(book.cover);
     elements.detailCoverPreview.src = detailObjectUrl;
     elements.bookDetailDialog.showModal();
-    requestAnimationFrame(() => elements.bookDetailMemo.focus());
+    requestAnimationFrame(() => {
+      elements.bookDetailMemo.focus();
+      elements.bookDetailMemo.setSelectionRange(0, 0);
+    });
   }
 
   async function saveBookDetails() {
