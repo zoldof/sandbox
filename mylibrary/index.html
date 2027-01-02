@@ -48,40 +48,23 @@
   </dialog>
 
   <dialog id="bookDetailDialog" class="dialog detail-dialog">
-    <form id="bookDetailForm">
-      <div class="dialog-header">
-        <div><p class="eyebrow">BOOK DETAILS</p><h2>書籍の詳細</h2></div>
-        <button class="icon-button" type="button" data-close="bookDetailDialog" aria-label="閉じる">×</button>
-      </div>
-      <div class="detail-layout">
+    <form id="bookDetailForm" class="detail-form">
+      <div class="detail-toolbar">
         <div class="detail-cover-column">
           <img id="detailCoverPreview" class="detail-cover" alt="書籍の表紙">
           <label class="button button-quiet cover-change-button" for="detailCoverFile">表紙を変更</label>
           <input id="detailCoverFile" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp">
           <p id="detailCoverHint" class="field-help"></p>
         </div>
-        <div class="detail-fields">
-          <label class="field-label" for="bookTitle">タイトル</label>
-          <input id="bookTitle" class="text-input" type="text" maxlength="200" placeholder="書籍タイトル">
-          <label class="field-label" for="bookAuthor">著者名</label>
-          <input id="bookAuthor" class="text-input" type="text" maxlength="200" placeholder="著者名">
-          <label class="field-label" for="bookPublishedDate">出版日</label>
-          <input id="bookPublishedDate" class="text-input" type="date">
+        <div class="detail-main">
+          <div class="detail-actions-top">
+            <button id="deleteBookBtn" class="icon-button delete-icon-button" type="button" aria-label="書籍を削除" title="書籍を削除">🗑️</button>
+            <button class="icon-button" type="button" data-close="bookDetailDialog" aria-label="閉じる" title="閉じる">✕</button>
+          </div>
+          <label class="sr-only" for="bookDetailMemo">メモ</label>
+          <textarea id="bookDetailMemo" class="detail-memo" aria-label="メモ"></textarea>
+          <p id="bookDetailError" class="form-error" role="alert"></p>
         </div>
-      </div>
-
-      <label class="field-label detail-memo-label" for="bookDetailMemo">メモ</label>
-      <textarea id="bookDetailMemo" class="detail-memo" placeholder="本の内容，印象に残ったこと，自分なりの解釈，再確認したいことなど"></textarea>
-
-      <label class="field-label detail-memo-label" for="bookPersonalMemo">もう一つのメモ</label>
-      <textarea id="bookPersonalMemo" class="detail-memo" placeholder="もう一つのメモ"></textarea>
-
-      <p id="bookDetailError" class="form-error" role="alert"></p>
-      <div class="dialog-actions detail-actions">
-        <button id="deleteBookBtn" class="button button-danger" type="button">書籍を削除</button>
-        <span class="action-spacer"></span>
-        <button class="button button-quiet" type="button" data-close="bookDetailDialog">閉じる</button>
-        <button class="button button-primary" type="submit">保存</button>
       </div>
     </form>
   </dialog>

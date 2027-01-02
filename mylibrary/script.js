@@ -21,11 +21,7 @@
     detailCoverPreview: $("#detailCoverPreview"),
     detailCoverFile: $("#detailCoverFile"),
     detailCoverHint: $("#detailCoverHint"),
-    bookTitle: $("#bookTitle"),
-    bookAuthor: $("#bookAuthor"),
-    bookPublishedDate: $("#bookPublishedDate"),
     bookDetailMemo: $("#bookDetailMemo"),
-    bookPersonalMemo: $("#bookPersonalMemo"),
     bookDetailError: $("#bookDetailError"),
     deleteBookBtn: $("#deleteBookBtn"),
     listsDialog: $("#listsDialog"),
@@ -467,11 +463,7 @@
 
     editingBookId = id;
     replacementCover = null;
-    elements.bookTitle.value = book.title || "";
-    elements.bookAuthor.value = book.author || "";
-    elements.bookPublishedDate.value = book.publishedDate || "";
     elements.bookDetailMemo.value = book.detailMemo || "";
-    elements.bookPersonalMemo.value = book.personalMemo || "";
     elements.bookDetailError.textContent = "";
     elements.detailCoverHint.textContent = "";
     elements.detailCoverFile.value = "";
@@ -482,36 +474,33 @@
     elements.bookDetailDialog.showModal();
   }
 
-  async function saveBookDetails(event) {
-    event.preventDefault();
+  async function saveBookDetails() {
     const book = state.books.find(item => item.id === editingBookId);
-    if (!book) return;
-
+    if (!book) return true;
     try {
-      book.title = elements.bookTitle.value.trim();
-      book.author = elements.bookAuthor.value.trim();
-      book.publishedDate = elements.bookPublishedDate.value;
       book.detailMemo = elements.bookDetailMemo.value;
-      book.personalMemo = elements.bookPersonalMemo.value;
-
       if (replacementCover) book.cover = replacementCover;
-
       book.updatedAt = Date.now();
-
       await transaction(["books"], "readwrite", tx =>
         tx.objectStore("books").put(book)
       );
-
       replacementCover = null;
       clearDetailObjectUrl();
-      elements.bookDetailDialog.close();
       render();
-      showToast("書籍情報を保存しました");
+      return true;
     } catch (error) {
       console.error(error);
       elements.bookDetailError.textContent =
         "保存できませんでした。空き容量やブラウザの設定を確認してください。";
+      showToast("変更を保存できませんでした。");
+      return false;
     }
+  }
+
+  async function saveAndCloseBookDetails() {
+    if (!elements.bookDetailDialog.open) return;
+    const saved = await saveBookDetails();
+    if (saved) elements.bookDetailDialog.close();
   }
 
   function askDeleteBook(id) {
@@ -715,12 +704,12 @@
 
   function closeDialog(id) {
     const dialog = document.getElementById(id);
-    if (dialog?.open) dialog.close();
-
+    if (!dialog?.open) return;
     if (id === "bookDetailDialog") {
-      clearDetailObjectUrl();
-      replacementCover = null;
+      saveAndCloseBookDetails();
+      return;
     }
+    dialog.close();
   }
 
   elements.listSelect.addEventListener("change", async () => {
@@ -775,13 +764,16 @@
       detailObjectUrl = objectUrl(replacementCover);
       elements.detailCoverPreview.src = detailObjectUrl;
       elements.detailCoverHint.textContent =
-        "新しい表紙を選択中です。保存すると反映されます。";
+        "新しい表紙を選択中です。閉じると反映されます。";
     } catch (error) {
       elements.detailCoverHint.textContent = error.message;
     }
   });
 
-  elements.bookDetailForm.addEventListener("submit", saveBookDetails);
+  elements.bookDetailForm.addEventListener("submit", event => {
+    event.preventDefault();
+    saveAndCloseBookDetails();
+  });
 
   elements.deleteBookBtn.addEventListener("click", () => {
     if (editingBookId) askDeleteBook(editingBookId);
@@ -848,6 +840,11 @@
     dialog.addEventListener("click", event => {
       if (event.target === dialog) closeDialog(dialog.id);
     });
+  });
+
+  elements.bookDetailDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    saveAndCloseBookDetails();
   });
 
   elements.bookDetailDialog.addEventListener("close", () => {
