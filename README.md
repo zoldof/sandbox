@@ -3,6 +3,7 @@
 
 # コード精査なし
 - alternating-counter
+- dochira
 - excel-viewer
 - mylibrary
 - name-list
