@@ -581,10 +581,10 @@ button {
 .detail-dialog {
   width: calc(100% - 48px);
   max-width: 1500px;
-  height: calc(100dvh - 48px);
-  max-height: calc(100dvh - 48px);
+  height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: 22px;
+  padding: 14px;
   overflow: hidden;
   border-radius: 14px;
 }
@@ -596,13 +596,13 @@ button {
 }
 .detail-cover-column { display: flex; flex-direction: column; align-items: stretch; min-width: 0; min-height: 0; }
 .detail-cover {
-  display: block; width: 100%; height: min(68vh, 720px); min-height: 0;
+  display: block; width: 100%; height: min(76vh, 780px); min-height: 0;
   object-fit: contain; background: #201813; border: 1px solid var(--line);
 }
 .cover-change-button { display: flex; justify-content: center; margin-top: 12px; text-align: center; }
 .detail-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.detail-actions-top { display: flex; justify-content: flex-end; gap: 8px; flex: 0 0 auto; margin-bottom: 12px; }
-.detail-actions-top .icon-button { width: 42px; height: 42px; }
+.detail-actions-bottom { display: flex; justify-content: flex-end; gap: 8px; flex: 0 0 auto; margin-top: 10px; }
+.detail-actions-bottom .icon-button { width: 42px; height: 42px; }
 .delete-icon-button { color: #f0a098; }
 .delete-icon-button:hover { color: white; background: #9e4d43; }
 .detail-memo {
@@ -612,16 +612,17 @@ button {
 }
 .detail-memo:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #c99a6b22; }
 .detail-main .form-error { flex: 0 0 auto; }
+.detail-main .form-error:empty { display: none; }
 
 @media (max-width: 600px) {
-  .detail-dialog { width: calc(100% - 24px); height: calc(100dvh - 24px); max-height: calc(100dvh - 24px); padding: 14px; }
+  .detail-dialog { width: calc(100% - 20px); height: calc(100dvh - 20px); max-height: calc(100dvh - 20px); padding: 10px; }
   .detail-toolbar { grid-template-columns: minmax(100px, 32%) minmax(0, 1fr); gap: 12px; }
-  .detail-cover { height: auto; max-height: 42vh; }
-  .detail-actions-top { gap: 5px; margin-bottom: 8px; }
-  .detail-actions-top .icon-button { width: 38px; height: 38px; font-size: 20px; }
+  .detail-cover { height: auto; max-height: 48vh; }
+  .detail-actions-bottom { gap: 5px; margin-top: 7px; }
+  .detail-actions-bottom .icon-button { width: 38px; height: 38px; font-size: 20px; }
   .detail-memo { padding: 12px; font-size: 14px; }
 }
 @media (max-width: 380px) {
-  .detail-dialog { width: calc(100% - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); padding: 10px; }
+  .detail-dialog { width: calc(100% - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); padding: 8px; }
   .detail-toolbar { grid-template-columns: 92px minmax(0, 1fr); gap: 9px; }
 }

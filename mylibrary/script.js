@@ -306,15 +306,7 @@
       handle.title = "ドラッグして並べ替え";
       handle.setAttribute("aria-hidden", "true");
 
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "small-action delete";
-      remove.textContent = "✕";
-      remove.title = "この書籍を削除";
-      remove.setAttribute("aria-label", "この書籍を削除");
-      remove.addEventListener("click", () => askDeleteBook(book.id));
-
-      actions.append(handle, remove);
+      actions.append(handle);
       bottom.append(note, actions);
       card.append(coverButton, bottom);
       attachBookDragEvents(card);
@@ -472,6 +464,7 @@
     detailObjectUrl = objectUrl(book.cover);
     elements.detailCoverPreview.src = detailObjectUrl;
     elements.bookDetailDialog.showModal();
+    requestAnimationFrame(() => elements.bookDetailMemo.focus());
   }
 
   async function saveBookDetails() {
@@ -510,7 +503,7 @@
     pendingDelete = { type: "book", id };
     elements.confirmTitle.textContent = "書籍を削除";
     elements.confirmText.textContent =
-      `「${book.title || "タイトル未入力"}」を削除します。この操作は取り消せません。`;
+      "この書籍を削除します。この操作は取り消せません。";
     elements.confirmDialog.showModal();
   }
 

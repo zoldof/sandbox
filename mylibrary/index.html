@@ -57,13 +57,13 @@
           <p id="detailCoverHint" class="field-help"></p>
         </div>
         <div class="detail-main">
-          <div class="detail-actions-top">
-            <button id="deleteBookBtn" class="icon-button delete-icon-button" type="button" aria-label="書籍を削除" title="書籍を削除">🗑️</button>
-            <button class="icon-button" type="button" data-close="bookDetailDialog" aria-label="閉じる" title="閉じる">✕</button>
-          </div>
           <label class="sr-only" for="bookDetailMemo">メモ</label>
           <textarea id="bookDetailMemo" class="detail-memo" aria-label="メモ"></textarea>
           <p id="bookDetailError" class="form-error" role="alert"></p>
+          <div class="detail-actions-bottom">
+            <button id="deleteBookBtn" class="icon-button delete-icon-button" type="button" aria-label="書籍を削除" title="書籍を削除">🗑️</button>
+            <button class="icon-button" type="button" data-close="bookDetailDialog" aria-label="閉じる" title="閉じる">✕</button>
+          </div>
         </div>
       </div>
     </form>
