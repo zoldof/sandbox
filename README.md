@@ -3,7 +3,7 @@
 
 # 分類表
 |対象|コード精査|localstlage|IndexedDB|
-||||
+|----|----|----|----|
 |recall|○|○||
 |01-shared/*||||
 |alternating-counter||||
