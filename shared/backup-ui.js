@@ -62,14 +62,14 @@ export function mountBackup({
   const backupButton = document.createElement("button");
   backupButton.className = "backup-ui__button";
   backupButton.type = "button";
-  backupButton.textContent = "📥";
+  backupButton.textContent = "📤";
   backupButton.setAttribute("aria-label", "ZIPでバックアップ");
   backupButton.title = "ZIPでバックアップ";
 
   const restoreButton = document.createElement("button");
   restoreButton.className = "backup-ui__button";
   restoreButton.type = "button";
-  restoreButton.textContent = "📤";
+  restoreButton.textContent = "📥";
   restoreButton.setAttribute("aria-label", "ZIPから復元");
   restoreButton.title = "ZIPから復元";
 
