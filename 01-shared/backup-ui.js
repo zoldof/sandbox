@@ -29,7 +29,7 @@ export function mountBackup({
       height: 36px;
       padding: 0;
       font: inherit;
-      font-size: 1.4rem;
+      font-size: 1.2rem;
       line-height: 1;
       color: #222;
       background: white;
