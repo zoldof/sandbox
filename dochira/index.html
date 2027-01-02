@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>どっちにする？</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Hiragino Sans",
+        "Noto Sans JP", sans-serif;
+      background: #f6f5f1;
+      color: #252521;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    main {
+      width: min(100%, 480px);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-size: 1.5rem;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 48px;
+    }
+
+    .tab {
+      min-height: 48px;
+      padding: 8px 4px;
+      border: 1px solid #d5d2ca;
+      border-radius: 12px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      border-color: #343b32;
+      background: #343b32;
+      color: #fff;
+    }
+
+    .result {
+      min-height: 140px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      font-size: clamp(3rem, 14vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .result.is-empty {
+      color: #aaa79f;
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .decide {
+      width: min(100%, 280px);
+      min-height: 64px;
+      border: 0;
+      border-radius: 16px;
+      background: #e8a63a;
+      color: #201b12;
+      font: inherit;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #bd8122;
+    }
+
+    .decide:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #bd8122;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #5278c5;
+      outline-offset: 3px;
+    }
+
+    .hint {
+      margin-top: 24px;
+      color: #77746c;
+      font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>どっちにする？</h1>
+
+    <div class="tabs" role="tablist" aria-label="選択肢の種類">
+      <button class="tab" role="tab" aria-selected="true" data-options="西,東">
+        西・東
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-options="西,北,東">
+        西・北・東
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-options="手前,奥">
+        手前・奥
+      </button>
+    </div>
+
+    <div id="result" class="result is-empty" aria-live="polite">
+      タブを選んで決めよう
+    </div>
+
+    <button id="decide" class="decide" type="button">決める</button>
+    <p class="hint">迷ったときの、小さな決めごとに。</p>
+  </main>
+
+  <script>
+    const tabs = [...document.querySelectorAll(".tab")];
+    const result = document.querySelector("#result");
+    const decide = document.querySelector("#decide");
+
+    let options = tabs[0].dataset.options.split(",");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((item) => item.setAttribute("aria-selected", "false"));
+        tab.setAttribute("aria-selected", "true");
+
+        options = tab.dataset.options.split(",");
+        result.textContent = "タブを選んで決めよう";
+        result.classList.add("is-empty");
+        decide.textContent = "決める";
+      });
+    });
+
+    decide.addEventListener("click", () => {
+      const choice = options[Math.floor(Math.random() * options.length)];
+      result.textContent = choice;
+      result.classList.remove("is-empty");
+      decide.textContent = "もう一度";
+    });
+  </script>
+</body>
+</html>
