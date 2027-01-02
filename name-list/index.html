@@ -33,31 +33,6 @@
       margin: 0;
     }
 
-    .backup-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .icon-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      padding: 0;
-      font: inherit;
-      font-size: 1.4rem;
-      line-height: 1;
-      background: white;
-      border: 1px solid #bbb;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .icon-button:hover {
-      background: #f0f2f5;
-    }
-
     form,
     .person {
       background: white;
@@ -112,9 +87,6 @@
       overflow: hidden;
       padding: 0;
       margin: 8px 0;
-      background: white;
-      border: 1px solid #ddd;
-      border-radius: 10px;
       touch-action: pan-y;
     }
 
@@ -151,23 +123,10 @@
       background: #d92d20;
       color: white;
       font-size: 1.4rem;
-      cursor: pointer;
     }
 
     .empty {
       color: #666;
-    }
-
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
     }
   </style>
 </head>
@@ -175,32 +134,7 @@
 <body>
   <header class="page-header">
     <h1>人物名簿</h1>
-
-    <div class="backup-actions">
-      <button
-        id="backup-button"
-        class="icon-button"
-        type="button"
-        aria-label="ZIPでバックアップ"
-        title="ZIPでバックアップ"
-      >📥</button>
-
-      <button
-        id="restore-button"
-        class="icon-button"
-        type="button"
-        aria-label="ZIPから復元"
-        title="ZIPから復元"
-      >📤</button>
-
-      <input
-        id="restore-file"
-        class="visually-hidden"
-        type="file"
-        accept=".zip,application/zip"
-        aria-label="復元するZIPファイル"
-      >
-    </div>
+    <div id="backup-actions"></div>
   </header>
 
   <form id="person-form">
@@ -219,10 +153,12 @@
 
   <main id="list" aria-live="polite"></main>
 
-  <!-- サイトのルート直下にある cdn フォルダーから読み込みます -->
+  <!-- ローカルに置いたJSZipを読み込みます -->
   <script src="/cdn/jszip.min.js"></script>
 
-  <script>
+  <script type="module">
+    import { mountBackup } from "/shared/backup-ui.js";
+
     const STORAGE_KEY = "kana-person-list-v1";
 
     const rows = [
@@ -244,9 +180,6 @@
     const nameInput = document.querySelector("#name");
     const readingInput = document.querySelector("#reading");
     const list = document.querySelector("#list");
-    const backupButton = document.querySelector("#backup-button");
-    const restoreButton = document.querySelector("#restore-button");
-    const restoreFile = document.querySelector("#restore-file");
 
     function loadPeople() {
       try {
@@ -297,11 +230,7 @@
 
       for (const person of sorted) {
         const key = groupFor(person.reading);
-
-        if (!groups.has(key)) {
-          groups.set(key, []);
-        }
-
+        if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(person);
       }
 
@@ -375,90 +304,11 @@
       }
     }
 
-    backupButton.addEventListener("click", async () => {
-      if (typeof JSZip === "undefined") {
-        alert("JSZipを読み込めませんでした。");
-        return;
-      }
-
-      try {
-        const zip = new JSZip();
-        zip.file("people.json", JSON.stringify(people, null, 2));
-
-        const blob = await zip.generateAsync({ type: "blob" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-
-        link.href = url;
-        link.download =
-          `person-list-${new Date().toISOString().slice(0, 10)}.zip`;
-        link.click();
-
-        URL.revokeObjectURL(url);
-      } catch (error) {
-        alert("バックアップを作成できませんでした。");
-        console.error(error);
-      }
-    });
-
-    restoreButton.addEventListener("click", () => {
-      restoreFile.click();
-    });
-
-    restoreFile.addEventListener("change", async () => {
-      const file = restoreFile.files[0];
-      if (!file) return;
-
-      if (typeof JSZip === "undefined") {
-        alert("JSZipを読み込めませんでした。");
-        restoreFile.value = "";
-        return;
-      }
-
-      try {
-        const zip = await JSZip.loadAsync(file);
-        const backup = zip.file("people.json");
-
-        if (!backup) {
-          throw new Error("people.json が見つかりません");
-        }
-
-        const imported = JSON.parse(await backup.async("string"));
-
-        const valid = Array.isArray(imported) &&
-          imported.every(person =>
-            person &&
-            typeof person.id === "string" &&
-            typeof person.name === "string" &&
-            typeof person.reading === "string"
-          );
-
-        if (!valid) {
-          throw new Error("バックアップデータの形式が正しくありません");
-        }
-
-        if (!confirm("現在の名簿をバックアップの内容で置き換えますか？")) {
-          return;
-        }
-
-        people = imported;
-        savePeople();
-        render();
-        alert("名簿を復元しました。");
-      } catch (error) {
-        alert("復元できませんでした。正しいバックアップZIPか確認してください。");
-        console.error(error);
-      } finally {
-        restoreFile.value = "";
-      }
-    });
-
     form.addEventListener("submit", event => {
       event.preventDefault();
 
       const name = nameInput.value.trim();
       const reading = readingInput.value.trim();
-
       if (!name || !reading) return;
 
       people.push({
@@ -471,6 +321,29 @@
       form.reset();
       nameInput.focus();
       render();
+    });
+
+    mountBackup({
+      container: document.querySelector("#backup-actions"),
+      appId: "name-list",
+      schemaVersion: 1,
+
+      getData: () => people,
+
+      validateData: data =>
+        Array.isArray(data) &&
+        data.every(person =>
+          person &&
+          typeof person.id === "string" &&
+          typeof person.name === "string" &&
+          typeof person.reading === "string"
+        ),
+
+      applyData: data => {
+        people = data;
+        savePeople();
+        render();
+      }
     });
 
     render();
